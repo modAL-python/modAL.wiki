@@ -8,3 +8,6 @@ What is more, you can easily replace parts with your custom built solutions, all
 with ease.
 
 ## Active learning from bird's-eye view
+Let's take a look at a general active learning workflow!
+
+![](https://github.com/cosmic-cortex/modAL/blob/dev/doc/img/active_learning.png)
