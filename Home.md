@@ -7,4 +7,4 @@ Built on top of scikit-learn, it allows you to rapidly build active learning wor
 What is more, you can easily replace parts with your custom built solutions, allowing you to design novel algorithms
 with ease.
 
-## Active learning from bird's view
+## Active learning from bird's-eye view
