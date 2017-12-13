@@ -12,7 +12,7 @@ algorithms with ease.
 ## Active learning from bird's-eye view
 Let's take a look at a general active learning workflow!
 
-![](doc/img/active_learning.png)
+![](https://github.com/cosmic-cortex/modAL/blob/dev/doc/img/active_learning.png)
 
 The key components of any workflow are the **model** you choose, the
 **uncertainty** measure you use and the **query** strategy you apply to
