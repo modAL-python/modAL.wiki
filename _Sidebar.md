@@ -1,18 +1,19 @@
 # **Overview**
 [modAL in a nutshell](Home)  
-[Extending modAL](Extending-modAL)
+[Installation](Installation)
 ***
 # **Models**
-ActiveLearner  
-Committee
+[ActiveLearner](ActiveLearner)  
+[Committee](Committee)
 ***
 # **Strategies**
-Uncertainty measures  
-Disagreement measures  
-Query strategies
+[Uncertainty measures](Uncertainty-measures)  
+[Disagreement measures](Disagreement-measures)  
+[Query strategies](Query-strategies)  
+[Extending modAL](Extending-modAL)
 ***
 # **Examples**
-Pool-based sampling  
-Stream-based sampling
+[Pool-based sampling](Pool-based-sampling)  
+[Stream-based sampling](Stream-based-sampling)
 
 
