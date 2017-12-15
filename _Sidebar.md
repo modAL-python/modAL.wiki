@@ -1,23 +1,18 @@
 # **Overview**
-modAL in a nutshell
-
-Active learning
+modAL in a nutshell  
+Extending modAL
 ***
 # **Models**
-ActiveLearner
-
+ActiveLearner  
 Committee
 ***
 # **Strategies**
-Uncertainty measures
-
-Disagreement measures
-
+Uncertainty measures  
+Disagreement measures  
 Query strategies
 ***
 # **Examples**
-Pool-based sampling
-
+Pool-based sampling  
 Stream-based sampling
 
 
