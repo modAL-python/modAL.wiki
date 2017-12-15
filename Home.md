@@ -59,4 +59,4 @@ learner = ActiveLearner(
 )
 ```
 
-To see how to implement your custom strategies, visit the page [Extending modAL](Extending-modAL.md)!
+To see how to implement your custom strategies, visit the page [Extending modAL](Extending-modAL)!

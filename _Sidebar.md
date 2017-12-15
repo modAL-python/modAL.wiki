@@ -1,6 +1,6 @@
 # **Overview**
-[modAL in a nutshell](Home.md)  
-[Extending modAL](Extending-modAL.md)
+[modAL in a nutshell](Home)  
+[Extending modAL](Extending-modAL)
 ***
 # **Models**
 ActiveLearner  
