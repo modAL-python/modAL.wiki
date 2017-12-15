@@ -1,5 +1,5 @@
 # **Overview**
-modAL in a nutshell  
+[modAL in a nutshell](https://github.com/cosmic-cortex/modAL/wiki/modAL-in-a-nutshell)  
 Extending modAL
 ***
 # **Models**
