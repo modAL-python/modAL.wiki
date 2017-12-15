@@ -25,13 +25,13 @@ your custom query strategies and uncertainty measures.
 Active learning with a scikit-learn classifier, for instance RandomForestClassifier, can be as simple as the following.
 
 ```python
-from sklearn.ensemble import RandomForestClassifier
 from modAL.models import ActiveLearner
+from sklearn.ensemble import RandomForestClassifier
 
 # initializing the learner
 learner = ActiveLearner(
     predictor=RandomForestClassifier(),
-    training_data=X_train, training_labels=y_train
+    X_initial=X_train, y_initial=y_train
 )
 
 # the active learning loop
@@ -43,3 +43,20 @@ for loop_idx in range(n_loops):
     # supply label for queried instance
     learner.teach(X_pool[query_idx], y_pool[query_idx])
 ```
+
+If you would like to use different uncertainty measures and query strategies than the default uncertainty sampling,
+you can either replace them with several built-in strategies or you can design your own by following a few very simple
+design principles. For instance, replacing the default uncertainty measure to classification entropy looks the following.
+```python
+from modAL.models import ActiveLearner
+from modAL.uncertainty import classifier_entropy
+from sklearn.ensemble import RandomForestClassifier
+
+learner = ActiveLearner(
+    predictor=RandomForestClassifier(),
+    uncertainty_measure=classifier_uncertainty,
+    X_initial=X_train, y_initial=y_train
+)
+```
+
+To see how to implement your custom strategies, visit the page [Extending modAL](Extending-modAL.md)!

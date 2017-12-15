@@ -1,6 +1,6 @@
 # **Overview**
-[modAL in a nutshell](https://github.com/cosmic-cortex/modAL/wiki)  
-Extending modAL
+[modAL in a nutshell](Home.md)  
+[Extending modAL](Extending-modAL.md)
 ***
 # **Models**
 ActiveLearner  
