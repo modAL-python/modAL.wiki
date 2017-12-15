@@ -1,1 +1,0 @@
-# Active learning models in modAL
