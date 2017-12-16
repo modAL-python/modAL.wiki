@@ -18,7 +18,7 @@ The samples for which the uncertainty of classification is to be measured
 
 **Returns**  
 uncertainty: numpy.ndarray of shape (n_samples, 1)  
-Classifier uncertainty, which is $ 1-P(\hat{y}|x) $ ![unc], where ![yhat] is the prediction of the classifier for the instance ![x]
+Classifier uncertainty, which is ![unc], where ![yhat] is the prediction of the classifier for the instance ![x]
 
 [unc]: https://chart.apis.google.com/chart?cht=tx&chl=1-P(\hat{y}|x)
 [yhat]: https://chart.apis.google.com/chart?cht=tx&chl=\hat{y}
