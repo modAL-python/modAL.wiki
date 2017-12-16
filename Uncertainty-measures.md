@@ -1,9 +1,9 @@
 # Using uncertainty measures
-When you present unlabelled examples for the ActiveLearner, it finds you the most *useful* example and presents it for you to be labelled. This is done by first calculating the uncertainty of prediction for each example and select an instance based on the uncertainties. The thing is, there are several ways to measure uncertainty. modAL was built to make it really easy for you to plug them into your active learning pipeline. Even your own custom built ones.
+When you present unlabelled examples to an active learner, it finds you the most *useful* example and presents it for you to be labelled. This is done by first calculating the uncertainty of prediction for each example and select an instance based on the uncertainties. The thing is, there are several ways to measure uncertainty. modAL was built to make it really easy for you to plug them into your active learning pipeline. Even your own custom built ones.
 
 ## The ```modAL.uncertainty``` module
 
-### ```classifier_uncertainty```
+### Classifier uncertainty
 
 ```classifier_uncertainty(classifier, X)```
 
@@ -26,7 +26,7 @@ Classifier uncertainty, which is ![unc], where ![yhat] is the prediction of the 
 
 ***
 
-### ```classifier_margin```
+### Classifier margin
 
 ```classifier_margin(classifier, X)```
 Classification margin uncertainty of the classifier for the provided samples uncertainty measure takes the first and second most likely predictions takes the difference of their probabilities, which is the margin
@@ -44,7 +44,7 @@ Margin uncertainty, which is the difference of the probabilities of first and se
 
 ***
 
-### ```classifier_entropy```
+### Classifier entropy
 
 ```classifier_entropy(classifier, X)```  
 Entropy of predictions of the for the provided samples
@@ -57,5 +57,5 @@ The classifier for which the prediction entropy is to be measured
 The samples for which the prediction entropy is to be measured
 
 **Returns**  
-```entr```: numpy.ndarray of shape ```(n_samples, 1)```
+```entr```: ```numpy.ndarray``` of shape ```(n_samples, 1)```
 Entropy of the class probabilities

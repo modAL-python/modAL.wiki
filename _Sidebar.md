@@ -1,5 +1,5 @@
 # **Overview**
-[Table of contents](Home)
+[Table of contents](Home)  
 [modAL in a nutshell](modAL-in-a-nutshell)  
 [Installation](Installation)
 ***
@@ -16,5 +16,6 @@
 # **Examples**
 [Pool-based sampling](Pool-based-sampling)  
 [Stream-based sampling](Stream-based-sampling)
+[Query by committee](Query-by-committee)
 
 
