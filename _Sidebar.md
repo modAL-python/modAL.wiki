@@ -1,5 +1,5 @@
 # **Overview**
-[modAL in a nutshell](Home)  
+[modAL in a nutshell](modAL-in-a-nutshell)  
 [Installation](Installation)
 ***
 # **Models**
