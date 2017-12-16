@@ -1,6 +1,7 @@
 # modAL
 Modular Active Learning framework for Python3
 
+***
 ## **Overview**
 [modAL in a nutshell](modAL-in-a-nutshell)  
 [Installation](Installation)
