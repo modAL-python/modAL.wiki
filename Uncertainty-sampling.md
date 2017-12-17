@@ -28,8 +28,8 @@ Classifier uncertainty, which is ![unc], where ![yhat] is the prediction of the 
 
 ### Classifier margin
 
-```classifier_margin(classifier, X)```
-Classification margin uncertainty of the classifier for the provided samples uncertainty measure takes the first and second most likely predictions takes the difference of their probabilities, which is the margin
+```classifier_margin(classifier, X)```  
+Classification margin uncertainty of the classifier for the provided samples. This uncertainty measure takes the first and second most likely predictions takes the difference of their probabilities, which is the margin
 
 **Parameters**  
 ```classifier```: sklearn classifier object, for instance ```sklearn.ensemble.RandomForestClassifier```  

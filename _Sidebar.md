@@ -7,10 +7,9 @@
 [ActiveLearner](ActiveLearner)  
 [Committee](Committee)
 ***
-# **Strategies**
-[Uncertainty measures](Uncertainty-measures)  
-[Disagreement measures](Disagreement-measures)  
-[Query strategies](Query-strategies)  
+# **Query strategies**
+[Uncertainty sampling](Uncertainty-sampling)  
+[Disagreement sampling](Disagreement-sampling)  
 [Extending modAL](Extending-modAL)
 ***
 # **Examples**

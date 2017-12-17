@@ -10,13 +10,12 @@ Modular Active Learning framework for Python3
 [ActiveLearner](ActiveLearner)  
 [Committee](Committee)
 ***
-## **Strategies**
-[Uncertainty measures](Uncertainty-measures)  
-[Disagreement measures](Disagreement-measures)  
-[Query strategies](Query-strategies)  
+## **Query strategies**
+[Uncertainty sampling](Uncertainty-sampling)  
+[Disagreement sampling](Disagreement-sampling)  
 [Extending modAL](Extending-modAL)
 ***
 ## **Examples**
 [Pool-based sampling](Pool-based-sampling)  
-[Stream-based sampling](Stream-based-sampling)
+[Stream-based sampling](Stream-based-sampling)  
 [Query by committee](Query-by-committee)
