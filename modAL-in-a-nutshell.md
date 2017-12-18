@@ -2,28 +2,19 @@
 Modular Active Learning framework for Python3
 
 ## Introduction
-ModAL is an active learning framework for Python3, designed with
-*modularity, flexibility* and *extensibility* in mind. Built on top of
-scikit-learn, it allows you to rapidly create active learning workflows
-with nearly complete freedom. What is more, you can easily replace parts
-with your custom built solutions, allowing you to design novel
-algorithms with ease.
+ModAL is an active learning framework for Python3, designed with *modularity, flexibility* and *extensibility* in mind. Built on top of scikit-learn, it allows you to rapidly create active learning workflows with nearly complete freedom. What is more, you can easily replace parts with your custom built solutions, allowing you to design novel algorithms with ease.
 
 ## Active learning from bird's-eye view
 Let's take a look at a general active learning workflow!
 
 ![](active_learning.png)
 
-The key components of any workflow are the **model** you choose, the
-**uncertainty** measure you use and the **query** strategy you apply to
-request labels. With modAL, instead of choosing from a small set of
-built-in components, you have the freedom to seamlessly integrate
-scikit-learn or Keras models into your algorithm and you can easily tailor
-your custom query strategies and uncertainty measures.
+The key components of any workflow are the **model** you choose, the **uncertainty** measure you use and the **query** strategy you apply to request labels. With modAL, instead of choosing from a small set of built-in components, you have the freedom to seamlessly integrate scikit-learn or Keras models into your algorithm and you can easily tailor your custom query strategies and uncertainty measures.
 
 ## modAL in action
+Let's see what modAL can do for you!
+### From zero to one in a few lines of code
 Active learning with a scikit-learn classifier, for instance RandomForestClassifier, can be as simple as the following.
-
 ```python
 from modAL.models import ActiveLearner
 from sklearn.ensemble import RandomForestClassifier
@@ -40,20 +31,33 @@ query_idx, query_inst = learner.query(X_pool)
 # supply label for queried instance
 learner.teach(X_pool[query_idx], y_pool[query_idx])
 ```
-
-If you would like to use different uncertainty measures and query strategies than the default uncertainty sampling,
-you can either replace them with several built-in strategies or you can design your own by following a few very simple
-design principles. For instance, replacing the default uncertainty measure to classification entropy looks the following.
+### Replacing parts quickly
+If you would like to use different uncertainty measures and query strategies than the default uncertainty sampling, you can either replace them with several built-in strategies or you can design your own by following a few very simple design principles. For instance, replacing the default uncertainty measure to classification entropy looks the following.
 ```python
 from modAL.models import ActiveLearner
-from modAL.uncertainty import classifier_entropy
+from modAL.uncertainty import entropy_sampling
 from sklearn.ensemble import RandomForestClassifier
 
 learner = ActiveLearner(
     predictor=RandomForestClassifier(),
-    uncertainty_measure=classifier_uncertainty,
+    query_strategy=entropy_sampling,
     X_initial=X_train, y_initial=y_train
 )
 ```
+### Replacing parts with your own solutions
+modAL was designed to make it easy for you to implement your own query strategy. For example, implementing and using a simple random sampling strategy is as easy as the following.
+```python
+import numpy as np
 
-To see how to implement your custom strategies, visit the page [Extending modAL](Extending-modAL)!
+def random_sampling(classifier, X_pool):
+    n_samples = len(X_pool)
+    query_idx = np.random.choice(range(n_samples))
+    return query_idx, X_pool[query_idx]
+
+learner = ActiveLearner(
+    predictor=RandomForestClassifier(),
+    query_strategy=random_sampling,
+    X_initial=X_train, y_initial=y_train
+)
+```
+For more details on how to implement your custom strategies, visit the page [Extending modAL](Extending-modAL)!
