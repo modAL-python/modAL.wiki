@@ -34,14 +34,11 @@ learner = ActiveLearner(
     X_initial=X_train, y_initial=y_train
 )
 
-# the active learning loop
-n_loops = 50
-for loop_idx in range(n_loops):
-    # query for labels
-    query_idx, query_inst = learner.query(X_pool)
+# query for labels
+query_idx, query_inst = learner.query(X_pool)
 
-    # supply label for queried instance
-    learner.teach(X_pool[query_idx], y_pool[query_idx])
+# supply label for queried instance
+learner.teach(X_pool[query_idx], y_pool[query_idx])
 ```
 
 If you would like to use different uncertainty measures and query strategies than the default uncertainty sampling,

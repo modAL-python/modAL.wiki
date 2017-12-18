@@ -19,3 +19,4 @@ Modular Active Learning framework for Python3
 [Pool-based sampling](Pool-based-sampling)  
 [Stream-based sampling](Stream-based-sampling)  
 [Query by committee](Query-by-committee)
+[Keras integration](Keras-integration)
