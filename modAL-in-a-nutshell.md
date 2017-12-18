@@ -1,19 +1,27 @@
 # modAL
 Modular Active Learning framework for Python3
 
-## Introduction
+## Page contents
+[Introduction](#introduction)  
+[Active learning from bird's-eye view](#active-learning)  
+[modAL in action](#modAL-in-action)
+* [From zero to one in a few lines of code](#initialization)  
+* [Replacing parts quickly](#replacing-parts)  
+* [Replacing parts with your own solutions](#replacing-parts-with-your-own-solutions)
+
+## Introduction<a name="introduction"></a>
 ModAL is an active learning framework for Python3, designed with *modularity, flexibility* and *extensibility* in mind. Built on top of scikit-learn, it allows you to rapidly create active learning workflows with nearly complete freedom. What is more, you can easily replace parts with your custom built solutions, allowing you to design novel algorithms with ease.
 
-## Active learning from bird's-eye view
+## Active learning from bird's-eye view<a name="active-learning"></a>
 Let's take a look at a general active learning workflow!
 
 ![](active_learning.png)
 
 The key components of any workflow are the **model** you choose, the **uncertainty** measure you use and the **query** strategy you apply to request labels. With modAL, instead of choosing from a small set of built-in components, you have the freedom to seamlessly integrate scikit-learn or Keras models into your algorithm and you can easily tailor your custom query strategies and uncertainty measures.
 
-## modAL in action
+## modAL in action<a name="modAL-in-action"></a>
 Let's see what modAL can do for you!
-### From zero to one in a few lines of code
+### From zero to one in a few lines of code<a name="initialization"></a>
 Active learning with a scikit-learn classifier, for instance RandomForestClassifier, can be as simple as the following.
 ```python
 from modAL.models import ActiveLearner
@@ -28,10 +36,12 @@ learner = ActiveLearner(
 # query for labels
 query_idx, query_inst = learner.query(X_pool)
 
+# ...obtaining new labels from the Oracle...
+
 # supply label for queried instance
-learner.teach(X_pool[query_idx], y_pool[query_idx])
+learner.teach(X_pool[query_idx], y_new)
 ```
-### Replacing parts quickly
+### Replacing parts quickly<a name="replacing-parts"></a>
 If you would like to use different uncertainty measures and query strategies than the default uncertainty sampling, you can either replace them with several built-in strategies or you can design your own by following a few very simple design principles. For instance, replacing the default uncertainty measure to classification entropy looks the following.
 ```python
 from modAL.models import ActiveLearner
@@ -44,7 +54,7 @@ learner = ActiveLearner(
     X_initial=X_train, y_initial=y_train
 )
 ```
-### Replacing parts with your own solutions
+### Replacing parts with your own solutions<a name="replacing-parts-with-your-own-solutions"></a>
 modAL was designed to make it easy for you to implement your own query strategy. For example, implementing and using a simple random sampling strategy is as easy as the following.
 ```python
 import numpy as np

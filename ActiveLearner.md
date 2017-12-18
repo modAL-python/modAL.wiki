@@ -1,49 +1,51 @@
 # The ActiveLearner class
 In modAL, the base active learning model is the ActiveLearner class. In this short tutorial, we are going to see how to use it and what are its basic functionalities.
 
-## Initialization
-To create an ActiveLearner object, you need to provide three things: a *scikit-learn estimator object*, an *uncertainty measure function* and a *query strategy function*. Regarding the latter two, you can find built-ins in ```modAL.uncertainty``` and ```modAL.query```, but you can also implement your own. For instance, you can just simply do the following.
+## Page contents
+[Initialization](#initialization)  
+[Training](#training)  
+[Querying for labels](#querying)  
+[Prediction and scoring](#prediction)  
+
+## Initialization<a name="initialization"></a>
+To create an ActiveLearner object, you need to provide two things: a *scikit-learn estimator object* and a *query strategy function*. Regarding the latter, you can find built-ins in ```modAL.uncertainty```, but you can also implement your own. For instance, you can just simply do the following.
 ```python
 from modAL.models import ActiveLearner
-from modAL.uncertainty import max_margin
-from modAL.query import max_uncertainty
+from modAL.uncertainty import uncertainty_sampling
 from sklearn.ensemble import RandomForestClassifier()
 
 learner = ActiveLearner(
     predictor=RandomForestClassifier(),
-    uncertainty_measure=max_margin,
-    query_strategy=max_uncertainty
+    query_strategy=uncertainty_sampling
 )
 ```
 If you have initial training data available, you can train the predictor by passing it via the arguments ```X_initial``` and ```y_initial```. For instance, if the samples are contained in ```X_training``` and the labels are in ```y_training```, you can do the following.
 ```python
 learner = ActiveLearner(
     predictor=RandomForestClassifier(),
-    uncertainty_measure=max_margin,
-    query_strategy=max_uncertainty
+    query_strategy=uncertainty_sampling
     X_initial=X_training, y_initial=y_training
 )
 ```
 After initialization, your ActiveLearner is ready to ask and learn! The learner keeps track of the training data it has seen during its lifetime.
 
-## Training
-To teach newly acquired labels for the ActiveLearner, you should use the ```.teach(X, y)``` method. This augments the available training data with the new samples ```X``` and new labels ```y``` and refits the predictor to this augmented training dataset. Just like this:
+## Training<a name="training"></a>
+To teach newly acquired labels for the ActiveLearner, you should use the ```.teach(X, y)``` method. This augments the available training data with the new samples ```X``` and new labels ```y```, then refits the predictor to this augmented training dataset. Just like this:
 ```python
 learner.teach(X, y)
 ```
 If you would like to start from scratch, you can use the ```.fit(X, y)``` method to make the learner forget everything it has seen and fit the model to the newly provided data.
 
-## Querying for labels
+## Querying for labels<a name="querying"></a>
 Active learners are called *active* because if you provide them unlabelled samples, they can select you the best instances to label. In modAL, you can achieve this by calling the ```.query(X)``` method:
 ```python
 query_idx, query_sample = learner.query(X)
 
-# ...
-# requesting label from oracle
-# ...
+# ...obtaining new labels from the Oracle...
 
 learner.teach(query_sample, query_label)
 ```
+Under the hood, the ```.query(X)``` method simply calls the *query strategy function* specified by you upon initialization of the ActiveLearner.
 
-## Prediction and scoring
+## Prediction and scoring<a name="prediction"></a>
 To use the ActiveLearner for prediction and to calculate the mean accuracy score, you can just do what you would do with a *scikit-learn* classifier: call the ```.predict(X)``` and ```.score(X, y)``` methods. If you would like to use more sophisticated metrics for your prediction, feel free to use a function from ```sklearn.metrics```, which is compatible with modAL.
