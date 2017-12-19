@@ -94,7 +94,7 @@ have the largest entropy.
 
 ### Classifier uncertainty
 
-```classifier_uncertainty(classifier, X)```
+```classifier_uncertainty(classifier, X, **predict_proba_kwargs)```
 
 Classification uncertainty of the classifier for the provided samples.
 
@@ -119,7 +119,7 @@ Classification uncertainty of the classifier for the provided samples.
 
 ### Classifier margin
 
-```classifier_margin(classifier, X)```
+```classifier_margin(classifier, X, **predict_proba_kwargs)```
 
 Classification margin uncertainty of the classifier for the provided samples.
 This uncertainty measure takes the first and second most likely predictions
@@ -147,7 +147,7 @@ and takes the difference of their probabilities, which is the margin.
 
 ### Classifier entropy
 
-```classifier_entropy(classifier, X)```  
+```classifier_entropy(classifier, X, **predict_proba_kwargs)```  
 
 Entropy of predictions of the for the provided samples.
 
