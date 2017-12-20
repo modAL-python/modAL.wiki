@@ -1,9 +1,20 @@
 # The modAL.uncertainty module
 The module contains two type of functions: uncertainty measures and sampling strategies. Uncertainty measures take a classifier and an array of samples as input and they return an array of corresponding uncertainties. Sampling strategies take the same input but they return the samples to be labelled by the Oracle.
 
-# Query strategies
+# Page contents
+[Query strategies](#query-strategies)  
+* [Uncertainty sampling](#uncertainty-sampling)  
+* [Margin sampling](#margin-sampling)  
+* [Entropy sampling](#entropy-sampling)
 
-## Uncertainty sampling
+[Uncertainty measures](#uncertainty-measures)
+* [Classifier uncertainty](#classifier-uncertainty)
+* [Classifier margin](#classifier-margin)
+* [Classifier entropy](#classifier-entropy)
+
+# Query strategies<a name="query-strategies"></a>
+
+## Uncertainty sampling<a name="uncertainty-sampling"></a>
 
 ```uncertainty_sampling(classifier, X, n_instances=1, **uncertainty_measure_kwargs)```
 
@@ -29,7 +40,7 @@ Uncertainty sampling query strategy. Selects the least sure instances for labell
 *X_pool[query_idx]*: numpy.ndarray of shape (n_instances, n_features)  
     The instances from X_pool chosen to be labelled.
 
-## Margin sampling
+## Margin sampling<a name="margin-sampling"></a>
 
 ```margin_sampling(classifier, X, n_instances=1, **uncertainty_measure_kwargs)```
 
@@ -56,7 +67,7 @@ the first most likely and second most likely classes are the smallest.
 *X_pool[query_idx]*: numpy.ndarray of shape (n_instances, n_features)  
     The instances from X_pool chosen to be labelled.
 
-## Entropy sampling
+## Entropy sampling<a name="entropy-sampling"></a>
 
 ```entropy_sampling(classifier, X, n_instances=1, **uncertainty_measure_kwargs)```
 
@@ -85,9 +96,9 @@ have the largest entropy.
 
 ***
 
-# Uncertainty measures
+# Uncertainty measures<a name="uncertainty-measures"></a>
 
-## Classifier uncertainty
+## Classifier uncertainty<a name="classifier-uncertainty"></a>
 
 ```classifier_uncertainty(classifier, X, **predict_proba_kwargs)```
 
@@ -110,7 +121,7 @@ Classification uncertainty of the classifier for the provided samples.
 **References**  
 \[1\] Settles, Burr: Active Learning, (Morgan & Claypool Publishers), equation no. (2.1)
 
-## Classifier margin
+## Classifier margin<a name="classifier-margin"></a>
 
 ```classifier_margin(classifier, X, **predict_proba_kwargs)```
 
@@ -136,7 +147,7 @@ and takes the difference of their probabilities, which is the margin.
 **References**  
 \[1\] Settles, Burr: Active Learning, (Morgan & Claypool Publishers), equation no. (2.2)
 
-## Classifier entropy
+## Classifier entropy<a name="classifier-entropy"></a>
 
 ```classifier_entropy(classifier, X, **predict_proba_kwargs)```  
 

@@ -30,7 +30,7 @@ Training and querying for labels work exactly the same as for the ActiveLearner.
 To select the best instances to label, use the ```.query(X)``` method, just like for the ActiveLearner. It simply calls the query strategy function you specified, which measures the utility for each sample and selects the ones having the highest utility.
 
 ## Query strategies<a name="query-strategies"></a>
-Currently, there are three built-in query by committee strategies in modAL: *max vote entropy*, *max uncertainty entropy* and *max disagreement*. They are located in the ```modAL.disagreement``` module. You can find an [informal tutorial here](Disagreement-measures). For technical details, see the [API reference for disagreement sampling](Disagreement-sampling-API).
+Currently, there are three built-in query by committee strategies in modAL: *max vote entropy*, *max uncertainty entropy* and *max disagreement*. They are located in the ```modAL.disagreement``` module. You can find an [informal tutorial here](Disagreement-sampling). For technical details, see the [API reference for disagreement sampling](Disagreement-sampling-API).
 
 ## Voting and predicting<a name="voting-predicting"></a>
 Although the API for predicting is the same for Committee than the ActiveLearner class, they are working slightly differently under the hood.
