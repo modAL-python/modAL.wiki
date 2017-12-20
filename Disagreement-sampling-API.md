@@ -17,6 +17,8 @@ Similarly to modAL.uncertainty, this module contains two type of functions: disa
 
 ## Vote entropy sampling<a name="vote-entropy-sampling"></a>
 
+```vote_entropy_sampling(committee, X, n_instances=1, **disagreement_measure_kwargs)```
+
 Vote entropy sampling strategy.
 
 **Parameters**
@@ -41,6 +43,8 @@ Vote entropy sampling strategy.
 
 ## Consensus entropy sampling<a name="consensus-entropy-sampling"></a>
 
+```consensus_entropy_sampling(committee, X, n_instances=1, **disagreement_measure_kwargs)```
+
 Consensus entropy sampling strategy.
 
 **Parameters**
@@ -64,6 +68,8 @@ Consensus entropy sampling strategy.
     The instances from X_pool chosen to be labelled.
 
 ## Maximum disagreement sampling<a name="maximum-disagreement-sampling"></a>
+
+```max_disagreement_sampling(committee, X, n_instances=1, **disagreement_measure_kwargs)```
 
 Maximum disagreement sampling strategy.
 
@@ -91,6 +97,8 @@ Maximum disagreement sampling strategy.
 
 ## Vote entropy<a name="vote-entropy"></a>
 
+```vote_entropy(committee, X, **predict_proba_kwargs)```
+
 Calculates the vote entropy for the Committee. First it computes the
 predictions of X for each learner in the Committee, then calculates
 the probability distribution of the votes. The entropy of this distribution
@@ -114,6 +122,8 @@ is the vote entropy of the Committee, which is returned.
 Settles, Burr: Active Learning, (Morgan & Claypool Publishers), equation no. (3.1)
 
 ## Consensus entropy<a name="consensus-entropy"></a>
+
+```consensus_entropy(committee, X, **predict_proba_kwargs)```
 
 Calculates the consensus entropy for the Committee. First it computes the class
 probabilties of X for each learner in the Committee, then calculates the consensus
@@ -139,6 +149,8 @@ of the Committee, which is returned.
 Settles, Burr: Active Learning, (Morgan & Claypool Publishers), equation no. (3.2)
 
 ## Maximum disagreement<a name="maximum-disagreement"></a>
+
+```KL_max_disagreement(committee, X, **predict_proba_kwargs)```
 
 Calculates the max disagreement for the Committee. First it computes the class probabilties
 of X for each learner in the Committee, then calculates the consensus probability
