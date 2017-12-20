@@ -5,8 +5,8 @@ One of the popular active learning strategies is the *Query by Committee*, where
 ## Page contents
 [Initialization](#initialization)  
 [Training and querying for labels](#training-querying)  
-[Query strategies](#query-strategies)
-[Voting and predicting](#voting-predicting)  
+[Query strategies](#query-strategies)  
+[Voting and predicting](#voting-predicting)
 
 ## Initialization<a name="initialization"></a>
 To create a Committee object, you need to provide two things: a list of *ActiveLearner* objects and a *query strategy function*. (A list of *scikit-learn estimators* won't suffice, because each learner needs to keep track of the training examples it has seen.) For instance, you can do the following.
