@@ -1,7 +1,7 @@
 # The modAL.uncertainty module
 The module contains two type of functions: uncertainty measures and sampling strategies. Uncertainty measures take a classifier and an array of samples as input and they return an array of corresponding uncertainties. Sampling strategies take the same input but they return the samples to be labelled by the Oracle.
 
-# Page contents
+## Page contents
 [Query strategies](#query-strategies)  
 * [Uncertainty sampling](#uncertainty-sampling)  
 * [Margin sampling](#margin-sampling)  
