@@ -7,10 +7,10 @@ The module contains two type of functions: uncertainty measures and sampling str
 * [Margin sampling](#margin-sampling)  
 * [Entropy sampling](#entropy-sampling)
 
-[Uncertainty measures](#uncertainty-measures)
-* [Classifier uncertainty](#classifier-uncertainty)
-* [Classifier margin](#classifier-margin)
-* [Classifier entropy](#classifier-entropy)
+[Uncertainty measures](#uncertainty-measures)  
+* [Classifier uncertainty](#classifier-uncertainty)  
+* [Classifier margin](#classifier-margin)  
+* [Classifier entropy](#classifier-entropy)  
 
 # Query strategies<a name="query-strategies"></a>
 
