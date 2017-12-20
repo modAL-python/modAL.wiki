@@ -20,3 +20,8 @@ Modular Active Learning framework for Python3
 [Stream-based sampling](Stream-based-sampling)  
 [Query by committee](Query-by-committee)  
 [Keras integration](Keras-integration)
+***
+## **API reference**
+[modAL.models](Models-API)  
+[modAL.uncertainty](Uncertainty-sampling-API)  
+[modAL.disagreement](Disagreement-sampling-API)

@@ -5,6 +5,7 @@ In modAL, the base active learning model is the ActiveLearner class. In this sho
 [Initialization](#initialization)  
 [Training](#training)  
 [Querying for labels](#querying)  
+[Query strategies](#query-strategies)
 [Prediction and scoring](#prediction)  
 
 ## Initialization<a name="initialization"></a>
@@ -48,6 +49,9 @@ learner.teach(query_sample, query_label)
 Under the hood, the ```.query(X)``` method simply calls the *query strategy function* specified by you upon initialization of the ActiveLearner.
 
 The available built-in query strategies are *uncertainty sampling*, *max margin sampling* and *entropy sampling*. For more details, see the [Uncertainty sampling](Uncertainty-sampling) wiki page.
+
+## Query strategies<a name="query-strategies"></a>
+In modAL, currently there are three built-in query strategies: *max uncertainty sampling*, *max margin sampling* and *max entropy sampling*, you can find them in the ```modAL.uncertainty``` module. You can find an [informal tutorial here](Uncertainty-sampling). For technical details, see the [API reference for uncertainty sampling](Uncertainty-sampling-API).
 
 ## Prediction and scoring<a name="prediction"></a>
 To use the ActiveLearner for prediction and to calculate the mean accuracy score, you can just do what you would do with a *scikit-learn* classifier: call the ```.predict(X)``` and ```.score(X, y)``` methods. If you would like to use more sophisticated metrics for your prediction, feel free to use a function from ```sklearn.metrics```, which is compatible with modAL.
