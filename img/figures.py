@@ -82,13 +82,33 @@ def contour_plot_2D(x, y, vals, level_res, cmap=plt.cm.Greys, export_path=None, 
 
 
 # uncertainty measures
-res = 200
-level_res = 1000
+res = 1000
+level_res = 500
 x, y = np.meshgrid(
     np.linspace(0, 1, res),
     np.linspace(0, 1, res)
 )
 
-contour_plot_2D(x, y, max_margin(x, y), level_res)
+for i in range(len(x)):
+    for j in range(len(x[0])):
+        if x[i, j] + y[i, j] >= 1:
+            x[i, j] = 0
+            y[i, j] = 0
 
+uncertainty_measure_vals = [max_uncertainty(x, y), max_margin(x, y), ternary_entropy(x, y)]
+plt_titles = ['Classifier uncertainty', 'Classifier margin', 'Classifier entropy']
+
+with plt.style.context('seaborn-white'):
+    fig = plt.figure(figsize=(30, 10))
+    for idx in range(3):
+        plt.subplot(1, 3, idx+1)
+        plt.contourf(
+            x, y, uncertainty_measure_vals[idx],
+            levels=np.linspace(0, np.max(uncertainty_measure_vals[idx]), level_res),
+            cmap='inferno'
+        )
+        plt.title(plt_titles[idx])
+        plt.xlabel('p1')
+        plt.ylabel('p2')
+    plt.show()
 
