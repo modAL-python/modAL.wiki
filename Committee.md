@@ -4,6 +4,7 @@ One of the popular active learning strategies is the *Query by Committee*, where
 
 ## Page contents
 [Initialization](#initialization)  
+[Iterating through the learners of the Committee](#iterating)
 [Training and querying for labels](#training-querying)  
 [Query strategies](#query-strategies)  
 [Voting and predicting](#voting-predicting)
@@ -23,6 +24,8 @@ committee = Committee(
 )
 ```
 You can find the disagreement-based query strategies in ```modAL.disagreement```, although a Committee works with uncertainty sampling strategies also. (Using a Committee with uncertainty sampling can be useful, for instance if you would like to build an active regression model and you need an ensemble of regressors to estimate uncertainty.)
+
+## Iterating through the learners of the Committee<a name="iterating"></a>
 
 ## Training and querying for labels<a name="training-querying"></a>
 Training and querying for labels work exactly the same as for the ActiveLearner. To teach new examples for the Committee, you should use the ```.teach(X, y)``` method, where ```X``` contains the new training examples and ```y``` contains the corresponding labels or values. This teaches the new training example for all learners in the Committee, hopefully improving performance.

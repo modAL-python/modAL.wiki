@@ -21,24 +21,24 @@ Similarly to modAL.uncertainty, this module contains two type of functions: disa
 
 Vote entropy sampling strategy.
 
-**Parameters**
-*committee*: Committee object
+**Parameters**  
+*committee*: Committee object  
     The committee for which the labels are to be queried.
 
-*X*: numpy.ndarray of shape (n_samples, n_features)
+*X*: numpy.ndarray of shape (n_samples, n_features)  
     The pool of samples to query from.
 
-*n_instances*: int
+*n_instances*: int  
     Number of samples to be queried.
 
-*disagreement_measure_kwargs*:
+*disagreement_measure_kwargs*:  
     Keyword arguments to be passed for the disagreement measure function.
 
-**Returns**
-*query_idx*: numpy.ndarray of shape (n_instances, )
+**Returns**  
+*query_idx*: numpy.ndarray of shape (n_instances, )  
     The indices of the instances from X_pool chosen to be labelled.
 
-*X_pool[query_idx]*: numpy.ndarray of shape (n_instances, n_features)
+*X_pool[query_idx]*: numpy.ndarray of shape (n_instances, n_features)  
     The instances from X_pool chosen to be labelled.
 
 ## Consensus entropy sampling<a name="consensus-entropy-sampling"></a>
@@ -47,24 +47,24 @@ Vote entropy sampling strategy.
 
 Consensus entropy sampling strategy.
 
-**Parameters**
-*committee*: Committee object
+**Parameters**  
+*committee*: Committee object  
     The committee for which the labels are to be queried.
 
-*X*: numpy.ndarray of shape (n_samples, n_features)
+*X*: numpy.ndarray of shape (n_samples, n_features)  
     The pool of samples to query from.
 
-*n_instances*: int
+*n_instances*: int  
     Number of samples to be queried.
 
-*disagreement_measure_kwargs*:
+*disagreement_measure_kwargs*: keyword arguments  
     Keyword arguments to be passed for the disagreement measure function.
 
-**Returns**
-*query_idx*: numpy.ndarray of shape (n_instances, )
+**Returns**  
+*query_idx*: numpy.ndarray of shape (n_instances, )  
     The indices of the instances from X_pool chosen to be labelled.
 
-*X_pool[query_idx]*: numpy.ndarray of shape (n_instances, n_features)
+*X_pool[query_idx]*: numpy.ndarray of shape (n_instances, n_features)  
     The instances from X_pool chosen to be labelled.
 
 ## Maximum disagreement sampling<a name="maximum-disagreement-sampling"></a>
@@ -73,24 +73,24 @@ Consensus entropy sampling strategy.
 
 Maximum disagreement sampling strategy.
 
-**Parameters**
-*committee*: Committee object
+**Parameters**  
+*committee*: Committee object  
     The committee for which the labels are to be queried.
 
-*X*: numpy.ndarray of shape (n_samples, n_features)
+*X*: numpy.ndarray of shape (n_samples, n_features)  
     The pool of samples to query from.
 
-*n_instances*: int
+*n_instances*: int  
     Number of samples to be queried.
 
-*disagreement_measure_kwargs*:
+*disagreement_measure_kwargs*: keyword arguments  
     Keyword arguments to be passed for the disagreement measure function.
 
-**Returns**
-*query_idx*: numpy.ndarray of shape (n_instances, )
+**Returns**  
+*query_idx*: numpy.ndarray of shape (n_instances, )  
     The indices of the instances from X_pool chosen to be labelled.
 
-*X_pool[query_idx]*: numpy.ndarray of shape (n_instances, n_features)
+*X_pool[query_idx]*: numpy.ndarray of shape (n_instances, n_features)  
     The instances from X_pool chosen to be labelled.
 
 # Disagreement measures<a name="disagreement-measures"></a>
@@ -104,21 +104,21 @@ predictions of X for each learner in the Committee, then calculates
 the probability distribution of the votes. The entropy of this distribution
 is the vote entropy of the Committee, which is returned.
 
-**Parameters**
-*committee*: modAL.models.Committee object
+**Parameters**  
+*committee*: modAL.models.Committee object  
     The Committee instance for which the vote entropy is to be calculated.
 
-*X*: numpy.ndarray of shape (n_samples, n_features)
+*X*: numpy.ndarray of shape (n_samples, n_features)  
     The data for which the vote entropy is to be calculated.
 
-*predict_proba_kwargs*: keyword arguments
+*predict_proba_kwargs*: keyword arguments  
     Keyword arguments for the predict_proba method of the Committee.
 
-**Returns**
-*entr*: numpy.ndarray of shape (n_samples, )
+**Returns**  
+*entr*: numpy.ndarray of shape (n_samples, )  
     Vote entropy of the Committee for the samples in X.
 
-**References**
+**References**  
 Settles, Burr: Active Learning, (Morgan & Claypool Publishers), equation no. (3.1)
 
 ## Consensus entropy<a name="consensus-entropy"></a>
@@ -131,21 +131,21 @@ probability distribution by averaging the individual class probabilities for eac
 learner. The entropy of the consensus probability distribution is the vote entropy
 of the Committee, which is returned.
 
-**Parameters**
-*committee*: modAL.models.Committee object
+**Parameters**  
+*committee*: modAL.models.Committee object  
     The Committee instance for which the vote uncertainty entropy is to be calculated.
 
-*X*: numpy.ndarray of shape (n_samples, n_features)
+*X*: numpy.ndarray of shape (n_samples, n_features)  
     The data for which the vote uncertainty entropy is to be calculated.
 
-*predict_proba_kwargs*: keyword arguments
+*predict_proba_kwargs*: keyword arguments  
     Keyword arguments for the predict_proba method of the Committee.
 
-**Returns**
-*entr*: numpy.ndarray of shape (n_samples, )
+**Returns**  
+*entr*: numpy.ndarray of shape (n_samples, )  
     Vote uncertainty entropy of the Committee for the samples in X.
 
-**References**
+**References**  
 Settles, Burr: Active Learning, (Morgan & Claypool Publishers), equation no. (3.2)
 
 ## Maximum disagreement<a name="maximum-disagreement"></a>
@@ -159,20 +159,20 @@ learner's class probabilities are compared to the consensus distribution in the 
 Kullback-Leibler divergence. The max disagreement for a given sample is the argmax of the
 KL divergences of the learners from the consensus probability.
 
-**Parameters**
-*committee*: modAL.models.Committee object
+**Parameters**  
+*committee*: modAL.models.Committee object  
     The Committee instance for which the max disagreement is to be calculated.
 
-*X*: numpy.ndarray of shape (n_samples, n_features)
+*X*: numpy.ndarray of shape (n_samples, n_features)  
     The data for which the max disagreement is to be calculated.
 
-*predict_proba_kwargs*: keyword arguments
+*predict_proba_kwargs*: keyword arguments  
     Keyword arguments for the predict_proba method of the Committee.
 
-**Returns**
-*entr*: numpy.ndarray of shape (n_samples, )
+**Returns**  
+*entr*: numpy.ndarray of shape (n_samples, )  
     Max disagreement of the Committee for the samples in X.
 
-**References**
+**References**  
 Settles, Burr: Active Learning, (Morgan & Claypool Publishers), equation no. (3.3)
 

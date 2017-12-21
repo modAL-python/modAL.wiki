@@ -15,7 +15,7 @@ ModAL is an active learning framework for Python3, designed with *modularity, fl
 ## Active learning from bird's-eye view<a name="active-learning"></a>
 Let's take a look at a general active learning workflow!
 
-![](active_learning.png)
+![](img/active_learning.png)
 
 The key components of any workflow are the **model** you choose, the **uncertainty** measure you use and the **query** strategy you apply to request labels. With modAL, instead of choosing from a small set of built-in components, you have the freedom to seamlessly integrate scikit-learn or Keras models into your algorithm and you can easily tailor your custom query strategies and uncertainty measures.
 
