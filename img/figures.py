@@ -1,0 +1,94 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from itertools import product
+from scipy.stats import entropy
+
+
+def max_uncertainty(x, y):
+    x_height = len(x)
+    x_width = len(x[0])
+
+    assert x.shape == y.shape
+
+    uncertainty = np.zeros(shape=x.shape)
+
+    for i, j in product(range(x_height), range(x_width)):
+        p1, p2 = x[i, j], y[i, j]
+        if p1 + p2 >= 1:
+            uncertainty[i, j] = 0
+        else:
+            p3 = 1 - p1 - p2
+            uncertainty[i, j] = 1 - np.max([p1, p2, p3])
+
+    return uncertainty
+
+
+def max_margin(x, y):
+    x_height = len(x)
+    x_width = len(x[0])
+
+    assert x.shape == y.shape
+
+    margin = np.zeros(shape=x.shape)
+
+    for i, j in product(range(x_height), range(x_width)):
+        p1, p2 = x[i, j], y[i, j]
+        if p1 + p2 >= 1:
+            margin[i, j] = 0
+        else:
+            p3 = 1 - p1 - p2
+            part = np.partition(-np.asarray([p1, p2, p3]), 1)
+            margin[i, j] = 1 + part[0] - part[1]
+
+    return margin
+
+
+def ternary_entropy(x, y):
+    x_height = len(x)
+    x_width = len(x[0])
+
+    assert x.shape == y.shape
+
+    entr = np.zeros(shape=x.shape)
+
+    for i, j in product(range(x_height), range(x_width)):
+        p1, p2 = x[i, j], y[i, j]
+        if p1 + p2 >= 1:
+            entr[i, j] = 0
+        else:
+            p3 = 1 - p1 - p2
+            entr[i, j] = entropy([p1, p2, p3])
+
+    return entr
+
+
+def contour_plot_2D(x, y, vals, level_res, cmap=plt.cm.Greys, export_path=None, filename=None):
+    with plt.style.context('seaborn-whitegrid'):
+        fig = plt.figure(figsize=(15, 15))
+        # plotting kde
+        plt.contourf(
+            x, y, vals,
+            levels=np.linspace(0, np.max(vals), level_res),
+            cmap=cmap
+        )
+
+        if export_path is None and filename is None:
+            plt.show()
+
+        if export_path is not None and filename is not None:
+            plt.savefig(os.path.join(export_path, filename))
+
+        plt.close('all')
+
+
+# uncertainty measures
+res = 200
+level_res = 1000
+x, y = np.meshgrid(
+    np.linspace(0, 1, res),
+    np.linspace(0, 1, res)
+)
+
+contour_plot_2D(x, y, max_margin(x, y), level_res)
+
+

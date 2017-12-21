@@ -1,4 +1,5 @@
 # The modAL.models module
+Currently, modAL supports two popular active learning models: *uncertainty based sampling* and *query by committee*. The classical uncertainty based models with one classifier are implemented in the ActiveLearner class, while with the Committee class you can use several scikit-learn estimators in an ensemble model.
 
 ## Page contents
 
@@ -131,7 +132,7 @@ Interface with the predict_proba method of the classifier.
 *X*: numpy.ndarray of shape (n_samples, n_features)  
     The samples for which the class probabilities are to be predicted.
 
-**predict_proba_kwargs**: keyword arguments  
+*predict_proba_kwargs*: keyword arguments  
     Keyword arguments to be passed to the predict_proba method of the
     classifier.
 
@@ -276,7 +277,6 @@ Consensus probabilities of the Committee.
 **Returns**  
 *proba*: numpy.ndarray of shape (n_samples, n_classes)  
     Class probabilities for X.
-"""
 
 ## .query(X)<a name="Committee.query"></a>
 Finds the n_instances most informative point in the data provided by calling
