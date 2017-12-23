@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import matplotlib.pyplot as plt
 from itertools import product
@@ -62,7 +63,11 @@ def ternary_entropy(x, y):
     return entr
 
 
-def contour_plot_2D(x, y, vals, level_res, cmap=plt.cm.Greys, export_path=None, filename=None):
+def contour_plot_2D(
+        x, y, vals, level_res, cmap=plt.cm.Greys,
+        title='', xlabel='', ylabel='',
+        export_path=None, filename=None
+):
     with plt.style.context('seaborn-whitegrid'):
         fig = plt.figure(figsize=(15, 15))
         # plotting kde
@@ -71,6 +76,9 @@ def contour_plot_2D(x, y, vals, level_res, cmap=plt.cm.Greys, export_path=None, 
             levels=np.linspace(0, np.max(vals), level_res),
             cmap=cmap
         )
+        plt.title(title)
+        plt.xlabel(xlabel)
+        plt.ylabel(ylabel)
 
         if export_path is None and filename is None:
             plt.show()
@@ -89,11 +97,29 @@ x, y = np.meshgrid(
     np.linspace(0, 1, res)
 )
 
-for i in range(len(x)):
+'''for i in range(len(x)):
     for j in range(len(x[0])):
         if x[i, j] + y[i, j] >= 1:
             x[i, j] = 0
-            y[i, j] = 0
+            y[i, j] = 0'''
+
+contour_plot_2D(
+    x, y, max_uncertainty(x, y), level_res,
+    title='Classification uncertainty', xlabel='p1', ylabel='p2',
+    export_path=os.getcwd(), filename='uncertainty.png'
+)
+contour_plot_2D(
+    x, y, max_margin(x, y), level_res,
+    title='Classification margin', xlabel='p1', ylabel='p2',
+    export_path=os.getcwd(), filename='margin.png'
+)
+contour_plot_2D(
+    x, y, ternary_entropy(x, y), level_res,
+    title='Classification entropy', xlabel='p1', ylabel='p2',
+    export_path=os.getcwd(), filename='entropy.png'
+)
+
+exit()
 
 uncertainty_measure_vals = [max_uncertainty(x, y), max_margin(x, y), ternary_entropy(x, y)]
 plt_titles = ['Classifier uncertainty', 'Classifier margin', 'Classifier entropy']
@@ -105,7 +131,7 @@ with plt.style.context('seaborn-white'):
         plt.contourf(
             x, y, uncertainty_measure_vals[idx],
             levels=np.linspace(0, np.max(uncertainty_measure_vals[idx]), level_res),
-            cmap='inferno'
+            cmap=plt.cm.Greys
         )
         plt.title(plt_titles[idx])
         plt.xlabel('p1')
