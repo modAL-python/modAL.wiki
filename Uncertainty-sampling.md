@@ -7,8 +7,8 @@ When you present unlabelled examples to an active learner, it finds you the most
 [Classification entropy](#entropy)  
 
 ## Classification uncertainty<a name="uncertainty"></a>
-The simplest measure is the uncertainty of classification:  
-![cu-def],  
+The simplest measure is the uncertainty of classification defined by  
+![cu-def]  
 where ![cu-x] is the instance to be predicted and ![cu-xhat] is the most likely prediction.
 
 [cu-def]: https://chart.apis.google.com/chart?cht=tx&chl=1-P(\hat{x}|x)
