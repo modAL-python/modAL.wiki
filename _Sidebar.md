@@ -1,26 +1,26 @@
 # **Overview**
 [Table of contents](Home)  
-[modAL in a nutshell](overview/modAL-in-a-nutshell)  
-[Installation](overview/Installation)
+[modAL in a nutshell](modAL-in-a-nutshell)  
+[Installation](Installation)
 ***
 # **Models**
-[ActiveLearner](models/ActiveLearner)  
-[Committee](models/Committee)
+[ActiveLearner](ActiveLearner)  
+[Committee](Committee)
 ***
 # **Query strategies**
-[Uncertainty sampling](query-strategies/Uncertainty-sampling)  
-[Disagreement sampling](query-strategies/Disagreement-sampling)  
-[Extending modAL](query-strategies/Extending-modAL)
+[Uncertainty sampling](Uncertainty-sampling)  
+[Disagreement sampling](Disagreement-sampling)  
+[Extending modAL](Extending-modAL)
 ***
 # **Examples**
-[Pool-based sampling](examples/Pool-based-sampling)  
-[Stream-based sampling](examples/Stream-based-sampling)  
-[Query by committee](examples/Query-by-committee)  
-[Keras integration](examples/Keras-integration)
+[Pool-based sampling](Pool-based-sampling)  
+[Stream-based sampling](Stream-based-sampling)  
+[Query by committee](Query-by-committee)  
+[Keras integration](Keras-integration)
 ***
 # **API reference**
-[modAL.models](api-reference/Models-API)  
-[modAL.uncertainty](api-reference/Uncertainty-sampling-API)  
-[modAL.disagreement](api-reference/Disagreement-sampling-API)
+[modAL.models](Models-API)  
+[modAL.uncertainty](Uncertainty-sampling-API)  
+[modAL.disagreement](Disagreement-sampling-API)
 
 
