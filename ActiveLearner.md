@@ -37,6 +37,9 @@ learner.teach(X, y)
 ```
 If you would like to start from scratch, you can use the ```.fit(X, y)``` method to make the learner forget everything it has seen and fit the model to the newly provided data.
 
+### Bootstrapping
+Training is also available with bootstrapping by passing ```bootstrap=True``` for ```learner.teach()``` or ```learner.fit()```. In this case, a random set is sampled with replacement from the training data available (or the data provided in the case of ```.fit()```), which is used to train the data. Bootstrapping is mostly useful when building ensemble models with bagging, for instance in a Query by Committee setting.
+
 ## Querying for labels<a name="querying"></a>
 Active learners are called *active* because if you provide them unlabelled samples, they can select you the best instances to label. In modAL, you can achieve this by calling the ```.query(X)``` method:
 ```python

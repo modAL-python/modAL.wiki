@@ -5,7 +5,8 @@ One of the popular active learning strategies is the *Query by Committee*, where
 ## Page contents
 [Initialization](#initialization)  
 [Iterating through the learners of the Committee](#iterating)
-[Training and querying for labels](#training-querying)  
+[Training and querying for labels](#training-querying)
+[Bagging](#bagging)
 [Query strategies](#query-strategies)  
 [Voting and predicting](#voting-predicting)
 
@@ -31,6 +32,15 @@ You can find the disagreement-based query strategies in ```modAL.disagreement```
 Training and querying for labels work exactly the same as for the ActiveLearner. To teach new examples for the Committee, you should use the ```.teach(X, y)``` method, where ```X``` contains the new training examples and ```y``` contains the corresponding labels or values. This teaches the new training example for all learners in the Committee, hopefully improving performance.
 
 To select the best instances to label, use the ```.query(X)``` method, just like for the ActiveLearner. It simply calls the query strategy function you specified, which measures the utility for each sample and selects the ones having the highest utility.
+
+## Bagging<a name="bagging"></a>
+When building ensemble models such as in the Query by Committee setting, bagging can be useful and can improve performance. In Committee, this can be done with the methods ```.bag(X, y)``` and ```.rebag()```. The difference between them is that ```.bag(X, y)``` makes each learner forget the data it has seen until this point and replaces it with ```X``` and ```y```, while ```.rebag()``` refits each learner in the Committee by bootstrapping its training instances but leaving them as they were.
+
+Bagging is also available during teaching new examples by passing ```bagging=True``` for the ```.teach()``` method. Just like this:
+```python
+committee.teach(X_new, y_new, bagging=True)
+```
+First, this stores the new training examples and labels in each learner, then fits them using a bootstrapped subset of the known examples for the learner.
 
 ## Query strategies<a name="query-strategies"></a>
 Currently, there are three built-in query by committee strategies in modAL: *max vote entropy*, *max uncertainty entropy* and *max disagreement*. They are located in the ```modAL.disagreement``` module. You can find an [informal tutorial here](Disagreement-sampling). For technical details, see the [API reference for disagreement sampling](Disagreement-sampling-API).
