@@ -4,6 +4,7 @@ In modAL, the base active learning model is the ActiveLearner class. In this sho
 ## Page contents
 [Initialization](#initialization)  
 [Training](#training)  
+[Bootstrapping](#bootstrapping)  
 [Querying for labels](#querying)  
 [Query strategies](#query-strategies)  
 [Prediction and scoring](#prediction)  
@@ -37,7 +38,7 @@ learner.teach(X, y)
 ```
 If you would like to start from scratch, you can use the ```.fit(X, y)``` method to make the learner forget everything it has seen and fit the model to the newly provided data.
 
-### Bootstrapping
+## Bootstrapping<a name="bootstrapping"></a>
 Training is also available with bootstrapping by passing ```bootstrap=True``` for ```learner.teach()``` or ```learner.fit()```. In this case, a random set is sampled with replacement from the training data available (or the data provided in the case of ```.fit()```), which is used to train the data. Bootstrapping is mostly useful when building ensemble models with bagging, for instance in a Query by Committee setting.
 
 ## Querying for labels<a name="querying"></a>
