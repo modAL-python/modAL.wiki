@@ -4,9 +4,9 @@ One of the popular active learning strategies is the *Query by Committee*, where
 
 ## Page contents
 [Initialization](#initialization)  
-[Iterating through the learners of the Committee](#iterating)
-[Training and querying for labels](#training-querying)
-[Bagging](#bagging)
+[Iterating through the learners of the Committee](#iterating)  
+[Training and querying for labels](#training-querying)  
+[Bagging](#bagging)  
 [Query strategies](#query-strategies)  
 [Voting and predicting](#voting-predicting)
 
