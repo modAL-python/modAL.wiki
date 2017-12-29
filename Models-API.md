@@ -4,12 +4,12 @@ Currently, modAL supports two popular active learning models: *uncertainty based
 ## Page contents
 
 [ActiveLearner](#ActiveLearner)
-* [ActiveLearner.fit(X, y)](#ActiveLearner.fit)  
+* [ActiveLearner.fit(X, y, bootstrap=False)](#ActiveLearner.fit)  
 * [ActiveLearner.predict(X)](#ActiveLearner.predict)  
 * [ActiveLearner.predict_proba(X)](#ActiveLearner.predict_proba)  
 * [ActiveLearner.query(X)](#ActiveLearner.query)  
 * [ActiveLearner.score(X, y)](#ActiveLearner.score)  
-* [ActiveLearner.teach(X, y)](#ActiveLearner.teach)
+* [ActiveLearner.teach(X, y, bootstrap=False)](#ActiveLearner.teach)
 
 [Committee](#Committee)
 * [Committee.predict(X)](#Committee.predict)  
@@ -33,8 +33,13 @@ This class is an abstract model of a general active learning algorithm.
 *X_initial*: None or numpy.ndarray of shape (n_samples, n_features)  
     Initial training samples, if available.
 
-*y_initial None or numpy.ndarray of shape (n_samples, )  
+*y_initial*: None or numpy.ndarray of shape (n_samples, )  
     Initial training labels corresponding to initial training samples
+
+*bootstrap_init*: boolean
+    If initial training data is available, bootstrapping can be done
+    during the first training. Useful when building Committee models
+    with bagging.
 
 *fit_kwargs*: keyword arguments for the fit method
 
@@ -46,12 +51,12 @@ This class is an abstract model of a general active learning algorithm.
     Function providing the query strategy for the active learning
     loop, for instance modAL.query.max_uncertainty.
 
-*_X_initial*: None numpy.ndarray of shape (n_samples, n_features)  
+*_X_training*: None numpy.ndarray of shape (n_samples, n_features)  
     If the model hasn't been fitted yet: None  
     If the model has been fitted already: numpy.ndarray containing the
     samples which the model has been trained on
 
-*_y_initial*: None or numpy.ndarray of shape (n_samples, )  
+*_y_training*: None or numpy.ndarray of shape (n_samples, )  
     If the model hasn't been fitted yet: None  
     If the model has been fitted already: numpy.ndarray containing the
     labels corresponding to _X_initial
@@ -86,7 +91,7 @@ This class is an abstract model of a general active learning algorithm.
 ... )
 ```
 
-## .fit(X, y)<a name="ActiveLearner.fit"></a>
+## ActiveLearner.fit(X, y, bootstrap=False)<a name="ActiveLearner.fit"></a>
 Interface for the fit method of the predictor. Fits the predictor
 to the supplied data, then stores it internally for the active
 learning loop.
@@ -98,6 +103,10 @@ learning loop.
 *y*: numpy.ndarray of shape (n_samples, )  
     The corresponding labels.
 
+*bootstrap*: boolean
+    If true, trains the estimator on a set bootstrapped from X. Useful for building
+    Committee models with bagging.
+
 *fit_kwargs*: keyword arguments  
     Keyword arguments to be passed to the fit method of the predictor.
 
@@ -105,7 +114,7 @@ learning loop.
 When using scikit-learn estimators, calling this method will make the
 ActiveLearner forget all training data it has seen!
 
-## .predict(X)<a name="ActiveLearner.predict"></a>
+## ActiveLearner.predict(X)<a name="ActiveLearner.predict"></a>
 Estimator predictions for X. Interface with the predict
 method of the estimator.
 
@@ -120,7 +129,7 @@ method of the estimator.
 *pred*: numpy.ndarray of shape (n_samples, )  
     Estimator predictions for X.
 
-## .predict_proba(X)<a name="ActiveLearner.predict_proba"></a>
+## ActiveLearner.predict_proba(X)<a name="ActiveLearner.predict_proba"></a>
 Class probabilities if the predictor is a classifier.
 Interface with the predict_proba method of the classifier.
 
@@ -136,7 +145,7 @@ Interface with the predict_proba method of the classifier.
 *proba*: numpy.ndarray of shape (n_samples, n_classes)  
     Class probabilities for X.
 
-## .query(X)<a name="ActiveLearner.query"></a>
+## ActiveLearner.query(X)<a name="ActiveLearner.query"></a>
 Finds the n_instances most informative point in the data provided by calling
 the query_strategy function. Returns the queried instances and its indices.
 
@@ -155,7 +164,7 @@ the query_strategy function. Returns the queried instances and its indices.
 *X[query_idx]*: numpy.ndarray of shape (n_instances, n_features)  
     The instances from X_pool chosen to be labelled.
 
-## .score(X, y)<a name="ActiveLearner.score"></a>
+## ActiveLearner.score(X, y)<a name="ActiveLearner.score"></a>
 Interface for the score method of the predictor.
 
 **Parameters**  
@@ -172,7 +181,7 @@ Interface for the score method of the predictor.
 **Returns**  
 *mean_accuracy*: numpy.float containing the mean accuracy of the predictor
 
-## .teach(X, y)<a name="ActiveLearner.teach"></a>
+## ActiveLearner.teach(X, y, bootstrap=False)<a name="ActiveLearner.teach"></a>
 Adds X and y to the known training data and retrains the predictor
 with the augmented dataset.
 
@@ -182,6 +191,10 @@ with the augmented dataset.
 
 *y*: numpy.ndarray of shape (n_samples, )  
     Labels corresponding to the new instances in X.
+
+*bootstrap*: boolean
+    If True, training is done on a bootstrapped dataset. Useful for building
+    Committee models with bagging.
 
 *fit_kwargs*: keyword arguments  
     Keyword arguments to be passed to the fit method
@@ -243,7 +256,7 @@ This class is an abstract model of a committee-based active learning algorithm.
 ... )
 ```
 
-## .predict(X)<a name="Committee.predict"></a>
+## Committee.predict(X)<a name="Committee.predict"></a>
 Predicts the class of the samples by picking the consensus prediction.
 
 **Parameters**  
@@ -258,7 +271,7 @@ Predicts the class of the samples by picking the consensus prediction.
 *prediction*: numpy.ndarray of shape (n_samples, )  
     The predicted class labels for X.
 
-## .predict_proba(X)<a name="Committee.predict_proba"></a>
+## Committee.predict_proba(X)<a name="Committee.predict_proba"></a>
 Consensus probabilities of the Committee.
 
 **Parameters**  
@@ -274,7 +287,7 @@ Consensus probabilities of the Committee.
 *proba*: numpy.ndarray of shape (n_samples, n_classes)  
     Class probabilities for X.
 
-## .query(X)<a name="Committee.query"></a>
+## Committee.query(X)<a name="Committee.query"></a>
 Finds the n_instances most informative point in the data provided by calling
 the query_strategy function. Returns the queried instances and its indices.
 
@@ -293,7 +306,7 @@ the query_strategy function. Returns the queried instances and its indices.
 *X[query_idx]*: numpy.ndarray of shape (n_instances, n_features)  
     The instances from X_pool chosen to be labelled.
 
-## .teach(X, y)<a name="Committee.teach"></a>
+## Committee.teach(X, y, bootstrap=False)<a name="Committee.teach"></a>
 Adds X and y to the known training data for each learner
 and retrains the Committee with the augmented dataset.
 
@@ -305,11 +318,15 @@ and retrains the Committee with the augmented dataset.
 *y*: numpy.ndarray of shape (n_samples, )  
     Labels corresponding to the new instances in X.
 
+*bootstrap*: boolean
+    If True, trains each learner on a bootstrapped set. Useful
+    when building the ensemble by bagging.
+
 *fit_kwargs*: keyword arguments  
     Keyword arguments to be passed to the fit method
     of the predictor.
 
-## .vote(X)<a name="Committee.vote"></a>
+## Committee.vote(X)<a name="Committee.vote"></a>
 Predicts the labels for the supplied data for each learner in
 the Committee.
 
@@ -325,7 +342,7 @@ the Committee.
     The predicted class probability for each learner in the Committee
     and each sample in X.
 
-## .vote_proba(X)<a name="Committee.vote_proba"></a>
+## Committee.vote_proba(X)<a name="Committee.vote_proba"></a>
 Predicts the probabilities of the classes for each sample and each learner.
 
 **Parameters**  
