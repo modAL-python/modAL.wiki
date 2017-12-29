@@ -30,10 +30,10 @@ This class is an abstract model of a general active learning algorithm.
     Function providing the query strategy for the active learning
     loop, for instance modAL.uncertainty.uncertainty_sampling.
 
-*training_samples*: None or numpy.ndarray of shape (n_samples, n_features)  
+*X_initial*: None or numpy.ndarray of shape (n_samples, n_features)  
     Initial training samples, if available.
 
-*training_labels*: None or numpy.ndarray of shape (n_samples, )  
+*y_initial None or numpy.ndarray of shape (n_samples, )  
     Initial training labels corresponding to initial training samples
 
 *fit_kwargs*: keyword arguments for the fit method
@@ -42,23 +42,19 @@ This class is an abstract model of a general active learning algorithm.
 *predictor*: scikit-learn estimator  
     The estimator to be used in the active learning loop.
 
-*uncertainty_measure*: function  
-    Function providing the uncertainty measure, for instance
-    modAL.uncertainty.classifier_uncertainty.
-
 *query_strategy*: function  
     Function providing the query strategy for the active learning
     loop, for instance modAL.query.max_uncertainty.
 
-*_training_samples*: None numpy.ndarray of shape (n_samples, n_features)  
+*_X_initial*: None numpy.ndarray of shape (n_samples, n_features)  
     If the model hasn't been fitted yet: None  
     If the model has been fitted already: numpy.ndarray containing the
     samples which the model has been trained on
 
-*_training_labels*: None or numpy.ndarray of shape (n_samples, )  
+*_y_initial*: None or numpy.ndarray of shape (n_samples, )  
     If the model hasn't been fitted yet: None  
     If the model has been fitted already: numpy.ndarray containing the
-    labels corresponding to _training_samples
+    labels corresponding to _X_initial
 
 **Examples**  
 ```python
