@@ -258,6 +258,26 @@ This class is an abstract model of a committee-based active learning algorithm.
 ... )
 ```
 
+## Committee.bag(X, y)<a name="Committee.bag"></a>
+Fits every learner in the Committee to a randomly sampled (with replacement) subset of X.
+Calling this method makes the learner forget the data it has seen up until this point and
+replaces it with X! If you would like to perform bootstrapping on each learner using the
+data it has seen, use the method ```.rebag()```!
+
+**Parameters**  
+*X*: numpy.ndarray of shape (n_samples, n_features)  
+    The samples to be fitted.
+
+*y*: numpy.ndarray of shape (n_samples, )  
+    The corresponding labels.
+
+*fit_kwargs*: keyword arguments  
+    Keyword arguments to be passed to the fit method of the predictor.
+
+**DANGER ZONE**
+Calling this method makes the learner forget the data it has seen up until this point and
+replaces it with X!
+
 ## Committee.predict(X)<a name="Committee.predict"></a>
 Predicts the class of the samples by picking the consensus prediction.
 
@@ -307,6 +327,14 @@ the query_strategy function. Returns the queried instances and its indices.
 
 *X[query_idx]*: numpy.ndarray of shape (n_instances, n_features)  
     The instances from X_pool chosen to be labelled.
+
+## Committee.rebag()<a name="Committee.rebag">
+Refits every learner with a dataset bootstrapped from its training instances. Contrary to
+```.bag()```, it bootstraps the training data for each learner based on its own examples.
+
+**Parameters**  
+*fit_kwargs*: keyword arguments  
+    Keyword arguments to be passed to the fit method of the predictor.
 
 ## Committee.teach(X, y, bootstrap=False)<a name="Committee.teach"></a>
 Adds X and y to the known training data for each learner
