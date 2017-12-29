@@ -12,10 +12,12 @@ Currently, modAL supports two popular active learning models: *uncertainty based
 * [ActiveLearner.teach(X, y, bootstrap=False)](#ActiveLearner.teach)
 
 [Committee](#Committee)
+* [Committee.bag(X, y)](#Committee.bag)  
 * [Committee.predict(X)](#Committee.predict)  
 * [Committee.predict_proba(X)](#Committee.predict_proba)  
 * [Committee.query(X)](#Committee.query)  
-* [Committee.teach(X, y)](#Committee.teach)  
+* [Committee.rebag()](#Committee.bag)  
+* [Committee.teach(X, y, bootstrap=False)](#Committee.teach)  
 * [Committee.vote(X)](#Committee.vote)  
 * [Committee.vote_proba(X)](#Committee.vote_proba)
 
