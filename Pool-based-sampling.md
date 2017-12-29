@@ -1,19 +1,12 @@
 # Pool-based sampling
 One of the most well known settings for active learning is pool-based sampling. In this case, a pool of unlabelled instances are given to the active learner, which measures how well can it classify each example. Based upon this measurement, a utility score is generated. For instance, uncertain examples achieve high score and where the classification is certain, a low score is assigned. Labels are then requested for the most informative instances from an expert and these new labels are used to improve the model. In this example, this scenario is demonstrated on the famous iris dataset.
 
-The script for this example is [available here!](https://github.com/cosmic-cortex/modAL/blob/master/examples/pool-based_sampling.py)
+The executable script for this example is [available here!](https://github.com/cosmic-cortex/modAL/blob/master/examples/pool-based_sampling.py)
 
 ## The dataset
 We are going to use the iris dataset for this example. For more information on the iris dataset, see [its wikipedia page](https://en.wikipedia.org/wiki/Iris_flower_data_set). For its scikit-learn interface, see [the scikit-learn documentation](http://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html).
 
 ```python
-import numpy as np
-import matplotlib.pyplot as plt
-from sklearn.decomposition import PCA
-from sklearn.datasets import load_iris
-from sklearn.neighbors import KNeighborsClassifier
-from modAL.models import ActiveLearner
-
 # loading the iris dataset
 iris = load_iris()
 
