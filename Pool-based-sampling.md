@@ -28,6 +28,7 @@ y_pool = np.delete(iris['target'], train_idx)
 ```
 
 If you perform a PCA on the iris dataset, here is how it looks like:
+
 ![pbs-iris_PCA](img/pbs-iris_pca.png)
 
 ## Active learning
@@ -40,6 +41,7 @@ learner = ActiveLearner(
 )
 ```
 Before the active learning loop, here is how the predictions look like.
+
 ![pbs-initial](img/pbs-initial.png)
 
 In this example, we will do 20 queries using maximum uncertainty sampling.
@@ -57,4 +59,5 @@ for idx in range(n_queries):
     y_pool = np.delete(y_pool, query_idx)
 ```
 After the queries, the predicitions are much better:
+
 ![pbs-final](img/pbs-final.png)
