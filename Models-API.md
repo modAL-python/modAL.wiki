@@ -17,7 +17,7 @@ Currently, modAL supports two popular active learning models: *uncertainty based
 * [Committee.predict_proba(X)](#Committee.predict_proba)  
 * [Committee.query(X)](#Committee.query)  
 * [Committee.rebag()](#Committee.bag)  
-* [Committee.teach(X, y, bootstrap=False)](#Committee.teach)  
+* [Committee.teach(X, y, bagging=False)](#Committee.teach)  
 * [Committee.vote(X)](#Committee.vote)  
 * [Committee.vote_proba(X)](#Committee.vote_proba)
 
@@ -336,7 +336,7 @@ Refits every learner with a dataset bootstrapped from its training instances. Co
 *fit_kwargs*: keyword arguments  
     Keyword arguments to be passed to the fit method of the predictor.
 
-## Committee.teach(X, y, bootstrap=False)<a name="Committee.teach"></a>
+## Committee.teach(X, y, bagging=False)<a name="Committee.teach"></a>
 Adds X and y to the known training data for each learner
 and retrains the Committee with the augmented dataset.
 
@@ -348,7 +348,7 @@ and retrains the Committee with the augmented dataset.
 *y*: numpy.ndarray of shape (n_samples, )  
     Labels corresponding to the new instances in X.
 
-*bootstrap*: boolean
+*bagging*: boolean
     If True, trains each learner on a bootstrapped set. Useful
     when building the ensemble by bagging.
 
