@@ -1,5 +1,5 @@
 # Stream-based sampling
-In addition to pool-based sampling, the stream-based scenario is also easily implemented with modAL. In this case, the labels are not queried from a pool of instances. Rather, they are given one-by-one for the learner, which queries for its label if it finds the example useful. For instance, an example can be marked as useful if the prediction is uncertain, because acquiring its label would remove this uncertainty. 
+In addition to pool-based sampling, the stream-based scenario can also be implemented easily with modAL. In this case, the labels are not queried from a pool of instances. Rather, they are given one-by-one for the learner, which queries for its label if it finds the example useful. For instance, an example can be marked as useful if the prediction is uncertain, because acquiring its label would remove this uncertainty. 
 
 The executable script for this example can be [found here!](https://github.com/cosmic-cortex/modAL/blob/master/examples/stream-based_sampling.py)
 
