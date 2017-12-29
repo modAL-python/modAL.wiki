@@ -39,7 +39,8 @@ regressor = ActiveLearner(
 The initial regressor is not very accurate.
 
 ![gp-initial](img/gp-initial.png)
-The blue band enveloping the regressor represents the standard deviation of the Gaussian process at the given point.
+
+The blue band enveloping the regressor represents the standard deviation of the Gaussian process at the given point. Now we are ready to do active learning!
 
 ```python
 # active learning
