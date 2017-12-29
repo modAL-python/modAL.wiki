@@ -328,7 +328,7 @@ the query_strategy function. Returns the queried instances and its indices.
 *X[query_idx]*: numpy.ndarray of shape (n_instances, n_features)  
     The instances from X_pool chosen to be labelled.
 
-## Committee.rebag()<a name="Committee.rebag">
+## Committee.rebag()<a name="Committee.rebag"></a>
 Refits every learner with a dataset bootstrapped from its training instances. Contrary to
 ```.bag()```, it bootstraps the training data for each learner based on its own examples.
 
