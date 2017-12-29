@@ -70,5 +70,5 @@ Now we are going to randomly sample pixels from the image. If the prediction of 
 ... Pixel no. 33343 queried, new accuracy: 0.809160
 ... Pixel no. 82664 queried, new accuracy: 0.901644
 ```
-Here are the prediction probabilities after a few queries:
+As you can see, prediction accuracy can deteriorate after a query, but on the long run, it should get better. (Though this is not always the case with uncertainty-based sampling.) Here are the prediction probabilities after a few queries:
 ![sbs-final](img/sbs-final.png)
