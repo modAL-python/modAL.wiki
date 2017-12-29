@@ -274,7 +274,7 @@ data it has seen, use the method ```.rebag()```!
 *fit_kwargs*: keyword arguments  
     Keyword arguments to be passed to the fit method of the predictor.
 
-**DANGER ZONE**
+**DANGER ZONE**  
 Calling this method makes the learner forget the data it has seen up until this point and
 replaces it with X!
 
