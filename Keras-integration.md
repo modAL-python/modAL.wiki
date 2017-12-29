@@ -6,7 +6,6 @@ The executable script for this example can be [found here!](https://github.com/c
 ## Keras' scikit-learn API
 By default, a Keras model's interface differs from what is used for scikit-learn estimators, it is possible to adapt your model.
 ```python
-from keras.datasets import mnist
 from keras.models import Sequential
 from keras.layers import Dense, Dropout
 from keras.wrappers.scikit_learn import KerasClassifier
@@ -37,6 +36,8 @@ For our purposes, the ```classifier``` object acts just like any scikit-learn es
 ## Active learning with Keras
 In this example, we are going to use the famous MNIST dataset, which is available as a built-in for Keras.
 ```python
+from keras.datasets import mnist
+
 # read training data
 (X_train, y_train), (X_test, y_test) = mnist.load_data()
 X_train = X_train.reshape(60000, 784).astype('float32') / 255
