@@ -4,7 +4,7 @@ Currently, modAL supports two popular active learning models: *uncertainty based
 ## Page contents
 
 [ActiveLearner](#ActiveLearner)
-* [ActiveLearner.fit(X, y)](#ActiveLearner.fit)  
+* [ActiveLearner.fit(X, y, bootstrap=False)](#ActiveLearner.fit)  
 * [ActiveLearner.predict(X)](#ActiveLearner.predict)  
 * [ActiveLearner.predict_proba(X)](#ActiveLearner.predict_proba)  
 * [ActiveLearner.query(X)](#ActiveLearner.query)  
