@@ -4,7 +4,7 @@ Currently, modAL supports two popular active learning models: *uncertainty based
 ## Page contents
 
 [ActiveLearner](#ActiveLearner)
-* [ActiveLearner.fit(X, y, bootstrap=False)](#ActiveLearner.fit)  
+* [ActiveLearner.fit(X, y)](#ActiveLearner.fit)  
 * [ActiveLearner.predict(X)](#ActiveLearner.predict)  
 * [ActiveLearner.predict_proba(X)](#ActiveLearner.predict_proba)  
 * [ActiveLearner.query(X)](#ActiveLearner.query)  
@@ -12,12 +12,12 @@ Currently, modAL supports two popular active learning models: *uncertainty based
 * [ActiveLearner.teach(X, y, bootstrap=False)](#ActiveLearner.teach)
 
 [Committee](#Committee)
-* [Committee.bag(X, y)](#Committee.bag)  
+* [Committee.fit(X, y)](#Committee.fit)  
 * [Committee.predict(X)](#Committee.predict)  
 * [Committee.predict_proba(X)](#Committee.predict_proba)  
 * [Committee.query(X)](#Committee.query)  
 * [Committee.rebag()](#Committee.bag)  
-* [Committee.teach(X, y, bagging=False)](#Committee.teach)  
+* [Committee.teach(X, y, bootstrap=False)](#Committee.teach)  
 * [Committee.vote(X)](#Committee.vote)  
 * [Committee.vote_proba(X)](#Committee.vote_proba)
 
@@ -258,7 +258,7 @@ This class is an abstract model of a committee-based active learning algorithm.
 ... )
 ```
 
-## Committee.bag(X, y)<a name="Committee.bag"></a>
+## Committee.fit(X, y)<a name="Committee.fit"></a>
 Fits every learner in the Committee to a randomly sampled (with replacement) subset of X.
 Calling this method makes the learner forget the data it has seen up until this point and
 replaces it with X! If you would like to perform bootstrapping on each learner using the
@@ -336,7 +336,7 @@ Refits every learner with a dataset bootstrapped from its training instances. Co
 *fit_kwargs*: keyword arguments  
     Keyword arguments to be passed to the fit method of the predictor.
 
-## Committee.teach(X, y, bagging=False)<a name="Committee.teach"></a>
+## Committee.teach(X, y, bootstrap=False)<a name="Committee.teach"></a>
 Adds X and y to the known training data for each learner
 and retrains the Committee with the augmented dataset.
 
@@ -348,7 +348,7 @@ and retrains the Committee with the augmented dataset.
 *y*: numpy.ndarray of shape (n_samples, )  
     Labels corresponding to the new instances in X.
 
-*bagging*: boolean
+*bootstrap*: boolean
     If True, trains each learner on a bootstrapped set. Useful
     when building the ensemble by bagging.
 
