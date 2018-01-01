@@ -42,9 +42,9 @@ To select the best instances to label, use the ```.query(X)``` method, just like
 ## Bagging<a name="bagging"></a>
 When building ensemble models such as in the Query by Committee setting, bagging can be useful and can improve performance. In Committee, this can be done with the methods ```.bag(X, y)``` and ```.rebag()```. The difference between them is that ```.bag(X, y)``` makes each learner forget the data it has seen until this point and replaces it with ```X``` and ```y```, while ```.rebag()``` refits each learner in the Committee by bootstrapping its training instances but leaving them as they were.
 
-Bagging is also available during teaching new examples by passing ```bagging=True``` for the ```.teach()``` method. Just like this:
+Bagging is also available during teaching new examples by passing ```bootstrap=True``` for the ```.teach()``` method. Just like this:
 ```python
-committee.teach(X_new, y_new, bagging=True)
+committee.teach(X_new, y_new, bootstrap=True)
 ```
 First, this stores the new training examples and labels in each learner, then fits them using a bootstrapped subset of the known examples for the learner.
 
