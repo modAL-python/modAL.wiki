@@ -3,12 +3,12 @@
 One of the popular active learning strategies is the *Query by Committee*, where we keep several hypotheses (i.e. trained classifiers) about the data, and we select our queries by measuring the disagreement of the hypotheses. In modAL, this model is implemented in the Committee class.
 
 ## Page contents
-[Initialization](#initialization)  
-[Iterating through the learners of the Committee](#iterating)  
-[Training and querying for labels](#training-querying)  
-[Bagging](#bagging)  
-[Query strategies](#query-strategies)  
-[Voting and predicting](#voting-predicting)
+- [Initialization](#initialization)  
+- [Iterating through the learners of the Committee](#iterating)  
+- [Training and querying for labels](#training-querying)  
+- [Bagging](#bagging)  
+- [Query strategies](#query-strategies)  
+- [Voting and predicting](#voting-predicting)
 
 ## Initialization<a name="initialization"></a>
 To create a Committee object, you need to provide two things: a list of *ActiveLearner* objects and a *query strategy function*. (A list of *scikit-learn estimators* won't suffice, because each learner needs to keep track of the training examples it has seen.) For instance, you can do the following.
