@@ -106,17 +106,17 @@ x, y = np.meshgrid(
 contour_plot_2D(
     x, y, max_uncertainty(x, y), level_res,
     title='Classification uncertainty', xlabel='p1', ylabel='p2',
-    export_path=os.getcwd(), filename='uncertainty.png'
+    export_path=os.getcwd(), filename='unc-uncertainty.png'
 )
 contour_plot_2D(
     x, y, max_margin(x, y), level_res,
     title='Classification margin', xlabel='p1', ylabel='p2',
-    export_path=os.getcwd(), filename='margin.png'
+    export_path=os.getcwd(), filename='unc-margin.png'
 )
 contour_plot_2D(
     x, y, ternary_entropy(x, y), level_res,
     title='Classification entropy', xlabel='p1', ylabel='p2',
-    export_path=os.getcwd(), filename='entropy.png'
+    export_path=os.getcwd(), filename='unc-entropy.png'
 )
 
 exit()

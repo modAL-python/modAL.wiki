@@ -5,6 +5,7 @@ When you have several hypothesis about your data, selecting the next instances t
 - [Vote entropy](#vote-entropy)
 - [Consensus entropy](#consensus-entropy)
 - [Max disagreement](#max-disagreement)
+- [Disagreement measures in action](#disagreement-measures-in-action)
 
 ## Vote entropy<a name="vote-entropy"></a>
 Suppose that you have a Committee of three classifiers, classes ```[0, 1, 2]``` and five instances to classify. If you would like to calculate the vote entropy, first you ask every classifier about its prediction:
@@ -89,3 +90,19 @@ The disagreement measures so far take the actual *disagreement* into account in 
 ```
 In this case, one of the learner highly disagrees with the others in the class of the first instance. Thus, the max disagreement sampling would choose this one to be labelled by the Oracle.
 
+## Disagreement measures in action<a name="disagreement-measures-in-action"></a>
+To visualize the disagreement measures, let's consider a toy example! Suppose that we would like to learn these two objects:
+
+![dis-data](img/dis-data.png)
+
+We train two random forest classifiers:
+
+![dis-learners](img/dis-learners.png)
+
+The consensus predictions of these learners are
+
+![dis-consensus](img/dis-consensus.png)
+
+In this case, the disagreement measures from left to right are vote entropy, consensus entropy and max disagreement.
+
+![dis-measures](img/dis-measures.png)

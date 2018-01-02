@@ -21,6 +21,7 @@ with plt.style.context('seaborn-white'):
     plt.figure(figsize=(10, 10))
     plt.imshow(data)
     plt.title('The shapes to learn')
+    plt.savefig('dis-data.png')
     plt.show()
 
 # create the pool from the image
@@ -32,10 +33,10 @@ X_pool = np.transpose(
 y_pool = np.asarray([data[P[0], P[1]] for P in X_pool])
 
 initial_idx_1 = [0, 499, 499*im_width, 499+499*im_width, 150+150*im_width, 140+140*im_width, 160+160*im_width]
-initial_idx_1 = initial_idx_1 + list(np.random.choice(range(len(X_pool)), size=10, replace=False))
+initial_idx_1 = initial_idx_1 + list(np.random.choice(range(len(X_pool)), size=20, replace=False))
 
 initial_idx_2 = [0, 499, 499*im_width, 499+499*im_width, 360+300*im_width, 370+290*im_width, 350+310*im_width]
-initial_idx_2 = initial_idx_2 + list(np.random.choice(range(len(X_pool)), size=10, replace=False))
+initial_idx_2 = initial_idx_2 + list(np.random.choice(range(len(X_pool)), size=20, replace=False))
 
 learner_1 = ActiveLearner(
     predictor=RandomForestClassifier(),
@@ -57,16 +58,27 @@ with plt.style.context('seaborn-white'):
         plt.subplot(1, n_learners, learner_idx+1)
         plt.imshow(learner.predict(X_pool).reshape(im_height, im_width))
         plt.title('Learner no. %d' % (learner_idx + 1))
+    plt.savefig('dis-learners.png')
+    plt.show()
+
+# visualizing consensus prediction
+with plt.style.context('seaborn-white'):
+    plt.figure(figsize=(7*n_learners, 7))
+    plt.imshow(committee.predict(X_pool).reshape(im_height, im_width))
+    plt.title('Consensus prediction')
+    plt.savefig('dis-consensus.png')
     plt.show()
 
 funcs = [(vote_entropy, "Vote entropy"),
          (consensus_entropy, "Consensus entropy"),
          (KL_max_disagreement, "Max disagreement")]
 
+# visualizing disagreement measures
 with plt.style.context('seaborn-white'):
     plt.figure(figsize=(10*len(funcs), 10))
     for idx, (disagr, disagr_name) in enumerate(funcs):
         plt.subplot(1, 3, idx + 1)
         plt.imshow(disagr(committee, X_pool).reshape(im_height, im_width))
         plt.title(disagr_name)
+    plt.savefig('dis-measures.png')
     plt.show()

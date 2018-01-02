@@ -34,7 +34,7 @@ For this ternary classification problem, given the first two probabilities, the 
 [cu-def]: https://chart.apis.google.com/chart?cht=tx&chl=U(x)=1-P(\hat{x}|x)
 [cu-x]: https://chart.apis.google.com/chart?cht=tx&chl=x
 [cu-xhat]: https://chart.apis.google.com/chart?cht=tx&chl=\hat{x}
-[cu-plot]: img/uncertainty.png
+[cu-plot]: img/unc-uncertainty.png
 
 ## Classification margin<a name="margin"></a>
 
@@ -61,7 +61,7 @@ When querying for labels, the strategy selects the sample with the *smallest* ma
 [cm-def]: https://chart.apis.google.com/chart?cht=tx&chl=M(x)=P(\hat{x_1}|x)-P(\hat{x_2}|x)
 [cm-x1]: https://chart.apis.google.com/chart?cht=tx&chl=\hat{x_1}
 [cm-x2]: https://chart.apis.google.com/chart?cht=tx&chl=\hat{x_2}
-[cm-plot]: img/margin.png
+[cm-plot]: img/unc-margin.png
 
 ## Classification entropy<a name="entropy"></a>
 
@@ -88,4 +88,4 @@ The closer the distribution to uniform, the larger the entropy. Again, if we plo
 
 [ce-def]: https://chart.apis.google.com/chart?cht=tx&chl=H(x)=-\sum_{k}p_k\log(p_k)
 [ce-class]: https://chart.apis.google.com/chart?cht=tx&chl=p_k
-[ce-plot]: img/entropy.png
+[ce-plot]: img/unc-entropy.png
