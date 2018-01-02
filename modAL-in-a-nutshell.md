@@ -12,7 +12,7 @@ Modular Active Learning framework for Python3
 - [About the developer](#about-the-developer)
 
 ## Introduction<a name="introduction"></a>
-ModAL is an active learning framework for Python3, designed with *modularity, flexibility* and *extensibility* in mind. Built on top of scikit-learn, it allows you to rapidly create active learning workflows with nearly complete freedom. What is more, you can easily replace parts with your custom built solutions, allowing you to design novel algorithms with ease.
+modAL is an active learning framework for Python3, designed with *modularity, flexibility* and *extensibility* in mind. Built on top of scikit-learn, it allows you to rapidly create active learning workflows with nearly complete freedom. What is more, you can easily replace parts with your custom built solutions, allowing you to design novel algorithms with ease.
 
 ## Active learning from bird's-eye view<a name="active-learning"></a>
 Let's take a look at a general active learning workflow!
