@@ -368,8 +368,7 @@ the Committee.
 
 **Returns**  
 *vote*: numpy.ndarray of shape (n_samples, n_learners)  
-    The predicted class probability for each learner in the Committee
-    and each sample in X.
+    The predicted class for each learner in the Committee and each sample in X.
 
 ## Committee.vote_proba(X)<a name="Committee.vote_proba"></a>
 Predicts the probabilities of the classes for each sample and each learner.
