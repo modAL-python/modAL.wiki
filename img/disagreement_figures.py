@@ -18,7 +18,7 @@ for i, j in product(range(im_width), range(im_height)):
 
 # visualizing the dataset
 with plt.style.context('seaborn-white'):
-    plt.figure(figsize=(10, 10))
+    plt.figure(figsize=(7, 7))
     plt.imshow(data)
     plt.title('The shapes to learn')
     plt.savefig('dis-data.png')
