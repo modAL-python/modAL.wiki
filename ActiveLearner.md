@@ -14,7 +14,7 @@ To create an ActiveLearner object, you need to provide two things: a *scikit-lea
 ```python
 from modAL.models import ActiveLearner
 from modAL.uncertainty import uncertainty_sampling
-from sklearn.ensemble import RandomForestClassifier()
+from sklearn.ensemble import RandomForestClassifier
 
 learner = ActiveLearner(
     predictor=RandomForestClassifier(),
