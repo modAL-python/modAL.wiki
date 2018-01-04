@@ -5,7 +5,8 @@
 ***
 # **Models**
 [ActiveLearner](ActiveLearner)  
-[Committee](Committee)
+[Committee](Committee)  
+[CommitteeRegressor](CommitteeRegressor)
 ***
 # **Query strategies**
 [Uncertainty sampling](Uncertainty-sampling)  
