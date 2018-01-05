@@ -177,6 +177,8 @@ KL divergences of the learners from the consensus probability.
 Settles, Burr: Active Learning, (Morgan & Claypool Publishers), equation no. (3.3)
 
 ## Max standard deviation sampling for regression<a name="std-sampling"></a>
+```max_std_sampling(regressor, X, n_instances=1, **predict_kwargs)```
+
 Regressor standard deviation sampling strategy.
 
 **Parameters**  
